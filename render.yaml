@@ -6,4 +6,4 @@ services:
     startCommand: python bot.py
     envVars:
       - key: BOT_TOKEN
-        value: "ТВОЙ_ТОКЕН_ОТ_BOTFATHER"
+        value: "8979432456:AAHOkSvMO6B-Qc9nHmZEiqnBSib6YqDf8tk"
