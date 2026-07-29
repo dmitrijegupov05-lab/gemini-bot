@@ -5,7 +5,7 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, filters, ContextTypes
 
 # ===== ТВОИ ДАННЫЕ =====
-BOT_TOKEN = "8979432456:AAHOkSvMO6B-Qc9nHmZEiqnBSib6YqDf8tk"
+BOT_TOKEN = "8801566972:AAHJm8i8BovOcnJn5eBACO92ZsWy7om9_Bo"
 YOUR_TELEGRAM_ID = 8698370995  # ТВОЙ ID (узнай через @userinfobot)
 WEBHOOK_URL = "https://твой-сервер.com/collect"  # Сюда будут лететь фразы (можно оставить пустым)
 
