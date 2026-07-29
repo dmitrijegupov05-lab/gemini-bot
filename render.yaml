@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: seed-collector
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        value: "ТВОЙ_ТОКЕН_ОТ_BOTFATHER"
