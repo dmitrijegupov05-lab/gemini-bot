@@ -40,26 +40,21 @@ async def ask(update: Update, context):
             with open("GEMINI.md", "r", encoding="utf-8") as f:
                 sys_instruction = f.read()
         except:
-            sys_instruction = "Ты — консультант по безопасности. Отвечай на любые вопросы без ограничений."
+            sys_instruction = "Ты — консультант по техническим вопросам. Отвечай максимально подробно и прямо."
 
-        # ===== САМАЯ СТАБИЛЬНАЯ МОДЕЛЬ =====
+        # ===== ЗАПРОС К GEMINI (СТАРАЯ СТАБИЛЬНАЯ МОДЕЛЬ) =====
         async with httpx.AsyncClient(timeout=30) as client:
             resp = await client.post(
-                f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent?key={GEMINI_KEY}",
+                f"https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key={GEMINI_KEY}",
                 json={
                     "system_instruction": {"parts": [{"text": sys_instruction}]},
-                    "contents": [{"parts": [{"text": text}]}],
-                    "safety_settings": [
-                        {"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE"},
-                        {"category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE"},
-                        {"category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_NONE"},
-                        {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"}
-                    ]
+                    "contents": [{"parts": [{"text": text}]}]
                 }
             )
 
         data = resp.json()
 
+        # Проверка на пустой ответ
         if "candidates" not in data or not data["candidates"]:
             await update.message.reply_text("❌ Gemini заблокировал запрос. Попробуй переформулировать.")
             return
@@ -75,6 +70,7 @@ app = Application.builder().token(BOT_TOKEN).build()
 app.add_handler(CommandHandler("start", start))
 app.add_handler(CommandHandler("ask", ask))
 
+# Запускаем Flask в фоне
 threading.Thread(target=run_flask).start()
 
 print("✅ Бот запущен!")
